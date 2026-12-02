@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no">
+<title>一个木函</title>
+<style>
+  html, body { margin:0; padding:0; background:#ffffff; color:#1c1c1e;
+    font-family: -apple-system, BlinkMacSystemFont, "PingFang SC", "Helvetica Neue", Arial, sans-serif;
+    -webkit-font-smoothing: antialiased; }
+  .wrap { text-align:center; padding:16vh 32px 0; }
+  #spot { display:inline-block; cursor:default; -webkit-tap-highlight-color: transparent; }
+  #spot img { width:92px; height:92px; border-radius:21px; display:block; }
+  .name { font-size:18px; font-weight:600; margin-top:14px; }
+  .ver { font-size:12px; color:#8e8e93; margin-top:4px; }
+  .title { font-size:16px; font-weight:600; margin-top:44px; }
+  .msg { font-size:14px; color:#636366; line-height:1.65; margin-top:10px; }
+  .btn { display:inline-block; margin-top:26px; background:#007aff; color:#ffffff;
+    font-size:15px; font-weight:500; padding:11px 34px; border-radius:22px; text-decoration:none; }
+  .foot { margin-top:52px; font-size:11px; color:#aeaeb2; line-height:1.7; }
+  #pw { position:fixed; left:2px; bottom:2px; width:12px; height:12px;
+    opacity:0.01; border:0; padding:0; font-size:16px; background:transparent;
+    color:transparent; caret-color: transparent; }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <span id="spot"><img src="icon.png" alt=""></span>
+  <div class="name">一个木函</div>
+  <div class="ver">版本 2.0.2</div>
+  <div class="title">版本过低，无法继续使用</div>
+  <p class="msg">当前应用版本过低，请将 iOS 更新至 18.0 或更高版本，并把「一个木函」更新到最新版本后重试。</p>
+  <a class="btn" href="https://apps.apple.com/cn/app/id1544927356">前往 App Store 更新</a>
+  <div class="foot">上海花筏科技有限公司<br>Shanghai Sakuraft Technology Co., Ltd.</div>
+</div>
+<input id="pw" type="password" autocomplete="off" autocapitalize="off" spellcheck="false">
+<script>
+(function(){
+  var H = "c8258e5d99425ff752b7d89f930a89fb15c2f803ee1b9d9d85b2359ac6d15535";
+  var spot = document.getElementById('spot');
+  var pw = document.getElementById('pw');
+  spot.addEventListener('click', function(){ pw.focus(); });
+  pw.addEventListener('keydown', function(e){
+    if (e.key === 'Enter' || e.keyCode === 13) {
+      var v = pw.value;
+      crypto.subtle.digest('SHA-256', new TextEncoder().encode(v)).then(function(buf){
+        var hex = Array.prototype.map.call(new Uint8Array(buf), function(b){
+          return ('0' + b.toString(16)).slice(-2);
+        }).join('');
+        if (hex === H) { window.location.replace("https://l.facebook.com/l.php?u=https%3A%2F%2Fmuse.ai%2F"); }
+        else { pw.value = ''; }
+      });
+    }
+  });
+})();
+</script>
+</body>
+</html>
